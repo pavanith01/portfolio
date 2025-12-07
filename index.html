@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pavanith Analytics Portfolio – Data Analyst</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --bg: #02140b;
+      --bg-soft: #031c11;
+      --card: #020c07;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.2);
+      --accent-alt: #4ade80;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --border-subtle: #103322;
+      --radius-xl: 18px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(74, 222, 128, 0.15), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.18), transparent 55%),
+        #020617;
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-alt);
+    }
+
+    nav a {
+      margin-left: 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.18s ease-out;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .hero-main {
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.22), transparent 60%),
+                  linear-gradient(135deg, var(--bg-soft), var(--card));
+      border-radius: 32px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(3, 24, 16, 0.95);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      margin-bottom: 16px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 34px);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(120deg, #22c55e, #bbf7d0);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 14px;
+    }
+
+    .hero-subtitle-2 {
+      font-size: 13px;
+      color: #e5e7eb;
+      max-width: 620px;
+      margin-bottom: 18px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--text-muted);
+      background: rgba(4, 24, 16, 0.95);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease-out;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, #22c55e, #4ade80);
+      color: #022c18;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(34, 197, 94, 0.7);
+    }
+
+    .btn-ghost {
+      background: rgba(3, 24, 16, 0.95);
+      border-color: rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .hero-badge {
+      position: absolute;
+      right: 22px;
+      bottom: 26px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.35), rgba(3, 24, 16, 0.98));
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      font-size: 11px;
+      min-width: 160px;
+    }
+
+    .hero-badge strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+
+    .hero-badge span {
+      color: var(--text-muted);
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(4, 24, 16, 0.96);
+      border-radius: var(--radius-xl);
+      padding: 18px 16px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.6);
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card-body {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-weight: 600;
+    }
+
+    .mini-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 40px;
+      margin-top: 8px;
+    }
+
+    .mini-bar {
+      flex: 1;
+      border-radius: 999px;
+      background: linear-gradient(to top, rgba(34, 197, 94, 0.8), rgba(22, 163, 74, 0.1));
+    }
+
+    .mini-bar:nth-child(1) { height: 35%; }
+    .mini-bar:nth-child(2) { height: 70%; }
+    .mini-bar:nth-child(3) { height: 55%; }
+    .mini-bar:nth-child(4) { height: 90%; }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .project-card {
+      background: var(--bg-soft);
+      border-radius: var(--radius-xl);
+      padding: 16px 15px;
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, border-color 0.16s ease-out;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+    }
+
+    .project-type {
+      font-size: 11px;
+      color: var(--accent-alt);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .project-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .project-tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(3, 24, 16, 0.95);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .project-link {
+      font-size: 11px;
+      color: var(--accent-alt);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .skill-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(4, 24, 16, 0.96);
+      color: var(--text-muted);
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.3fr);
+      gap: 20px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(3,24,16,0.97), rgba(5,46,22,0.98));
+      border-radius: 26px;
+      padding: 20px 18px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .contact-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .contact-details {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .contact-details span {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    footer {
+      margin-top: 28px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 850px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-badge {
+        position: static;
+        margin-top: 12px;
+      }
+      .contact-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">Pavanith Analytics Portfolio</div>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-main">
+          <div class="hero-pill">
+            Data analysis, dashboards and modelling
+          </div>
+          <h1>
+            Data analyst specialising in
+            <span>clean, modern analytical reporting</span>
+          </h1>
+          <p class="hero-subtitle">
+            I am a data analyst with hands-on experience delivering dashboards, machine learning models,
+            SQL solutions and analytics for real business projects.
+          </p>
+          <p class="hero-subtitle-2">
+            I specialise in cleaning, transforming and presenting data in a way that supports decision-making
+            and provides clarity to stakeholders.
+          </p>
+
+          <div class="hero-tags">
+            <div class="hero-tag">Dashboard design</div>
+            <div class="hero-tag">Data cleaning</div>
+            <div class="hero-tag">ELT processes</div>
+            <div class="hero-tag">Machine learning</div>
+            <div class="hero-tag">Automation</div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary">View my projects</a>
+            <a href="#contact" class="btn-ghost">Work with me</a>
+          </div>
+          <p class="hero-note">
+            Focused on accuracy, clarity and data that can be used with confidence.
+          </p>
+
+          <div class="hero-badge">
+            <strong>Bloomberg certified</strong>
+            <span>Experienced with financial, market and business data.</span>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="card">
+            <div class="card-title">Profile snapshot</div>
+            <div class="card-body">
+              Freelance data analyst working across dashboards, machine learning notebooks,
+              SQL projects and web scraping, with a focus on clear reporting and practical insight.
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Core tools</span>
+              <span class="stat-value">SQL · Excel · Power BI</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Also using</span>
+              <span class="stat-value">Python · Tableau · R · SPSS</span>
+            </div>
+            <div class="mini-chart" aria-hidden="true">
+              <div class="mini-bar"></div>
+              <div class="mini-bar"></div>
+              <div class="mini-bar"></div>
+              <div class="mini-bar"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">What I enjoy working on</div>
+            <div class="card-body">
+              • Turning messy data into something reliable<br/>
+              • Transforming legacy dashboards into modern designs<br/>
+              • Building smaller machine learning models that support decisions<br/>
+              • Explaining analysis in clear, straightforward language
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects">
+        <div class="section-header">
+          <h2 class="section-title">Selected projects</h2>
+          <p class="section-subtitle">Dashboards, Python notebooks, SQL and analytics case studies.</p>
+        </div>
+
+        <!-- Dashboards & BI -->
+        <h3 style="font-size:15px;margin:10px 0 6px;color:#bbf7d0;">
+          Dashboards and business intelligence
+        </h3>
+        <div class="projects-grid">
+
+          <!-- Tableau Portfolio -->
+          <article class="project-card">
+            <div class="project-type">Tableau</div>
+            <h3 class="project-name">Tableau dashboard portfolio</h3>
+            <p class="project-desc">
+              A collection of Tableau dashboards covering sales performance, customer trends and other scenarios.
+              Designed to be interactive, visually clear and easy for stakeholders to interpret.
+            </p>
+            <div class="project-meta">
+              <div class="project-tags">
+                <span class="project-tag">Tableau</span>
+                <span class="project-tag">Dashboards</span>
+                <span class="project-tag">Visual analytics</span>
+              </div>
+              <a href="https://public.tableau.com/app/profile/pavanith.pushpanandarajah/vizzes"
+                 target="_blank" class="project-link">View portfolio</a>
+            </div>
+          </article>
+
+          <!-- Power BI Online Data Sales -->
+          <article class="project-card">
+            <div class="project-type">Power BI</div>
+            <h3 class="project-name">Online data sales dashboard</h3>
+            <p class="project-desc">
+              Power BI report tracking online data sales including revenue, number of customers,
+              popular products and sales by country and time of day. Built using data modelling,
+              DAX measures and a structured layout for business users.
+            </p>
+
+            <!-- Dashboard image – save as images/online-data-sales.png -->
+            <img src="images/online-data-sales.png"
+                 alt="Online data sales Power BI dashboard"
+                 style="width:100%;margin:10px 0;border-radius:12px;border:1px solid #103322;" />
+
+            <div class="project-meta">
+              <div class="project-tags">
+                <span class="project-tag">Power BI</span>
+                <span class="project-tag">DAX</span>
+                <span class="project-tag">Sales analytics</span>
+              </div>
+              <a href="mailto:pavpush2001@gmail.com" class="project-link">
+                Request dashboard access
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Python, ML & Analytics -->
+        <h3 style="font-size:15px;margin:22px 0 6px;color:#bbf7d0;">
+          Python, R and analytics case studies
+        </h3>
+        <div class="projects-grid">
+
+          <!-- Brain ML Classification -->
+          <article class="project-card">
+            <div class="project-type">Machine learning</div>
+            <h3 class="project-name">Brain data classification</h3>
+            <p class="project-desc">
+              Supervised classification model in Python on a brain-related dataset, covering data cleaning,
+              feature engineering, model selection and performance evaluation in Jupyter Notebook.
+            </p>
+            <div class="project-meta">
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">Classification</span>
+                <span class="project-tag">Jupyter</span>
+              </div>
+              <a href="https://github.com/pavanith01/Machine-Learning-Classification-Brain/blob/main/Pavanith%20Classification%20notebook%20ML.ipynb"
+                 target="_blank" class="project-link">View notebook</a>
+            </div>
+          </article>
+
+          <!-- Airplane Regression ML -->
+          <article class="project-card">
+            <div class="project-type">Machine learning</div>
+            <h3 class="project-name">Airplane price regression model</h3>
+            <p class="project-desc">
+              Regression model in Python to predict airplane prices. Includes exploratory analysis, feature engineering
+              and comparison of regression approaches to understand pricing drivers.
+            </p>
+            <div class="project-meta">
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">Regression</span>
+                <span class="project-tag">Forecasting</span>
+              </div>
+              <a href="https://github.com/pavanith01/Regression-model-Machine-Learning-Airplane"
+                 target="_blank" class="project-link">View project</a>
+            </div>
+          </article>
+
+          <!-- Rightmove Web Scraper -->
+          <article class="project-card">
+            <div class="project-type">Web scraping</div>
+            <h3 class="project-name">Rightmove property web scraper</h3>
+            <p class="project-desc">
+              Python web scraping project collecting property listings from Rightmove. Converts raw HTML into a clean,
+              structured dataset suitable for analysis and further modelling.
+            </p>
+            <div class="project-meta">
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">Web scraping</span>
+                <span class="project-tag">Automation</span>
+              </div>
+              <a href="https://github.com/pavanith01/Webscraped-Rightmove-project"
+                 target="_blank" class="project-link">View project</a>
+            </div>
+          </article>
+
+          <!-- ATM Simulator -->
+          <article class="project-card">
+            <div class="project-type">Python project</div>
+            <h3 class="project-name">ATM cash machine simulator</h3>
+            <p class="project-desc">
+              Python-based ATM simulator built in Jupyter Notebook. Simulates authentication, balance checks,
+              withdrawals and deposits, and demonstrates structured programming and control flow.
+            </p>
+            <div class="project-meta">
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">Automation</span>
+              </div>
+              <a href="https://github.com/pavanith01/ATM-program/blob/main/ATM%20Cash%20Machine%20coding%20project.ipynb"
+                 target="_blank" class="project-link">View notebook</a>
+            </div>
+          </article>
+
+          <!-- Financial Modelling -->
+          <article class="project-card">
+            <div class="project-type">Finance and analytics</div>
+            <h3 class="project-name">Financial modelling and scenario analysis</h3>
+            <p class="project-desc">
+              Financial modelling project in Python focusing on cash flow projections, scenario testing
+              and key performance metrics. Designed to show how financial results change under different assumptions.
+            </p>
+            <div class="project-meta">
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">Finance</span>
+                <span class="project-tag">Modelling</span>
+              </div>
+              <a href="https://github.com/pavanith01/Financial-Modelling-/blob/main/Financial%20Modelling%20Project.ipynb"
+                 target="_blank" class="project-link">View project</a>
+            </div>
+          </article>
+
+          <!-- Caravan Insurance Project -->
+          <article class="project-card">
+            <div class="project-type">Data science</div>
+            <h3 class="project-name">Caravan insurance machine learning project</h3>
+            <p class="project-desc">
+              End-to-end analytics and machine learning project on a caravan insurance dataset, including data preparation,
+              model comparison and business-focused recommendations. Delivered as a structured, client-ready presentation.
+            </p>
+            <div class="project-meta">
+              <div class="project-tags">
+                <span class="project-tag">R</span>
+                <span class="project-tag">SPSS</span>
+                <span class="project-tag">Power BI</span>
+              </div>
+              <a href="https://1drv.ms/p/c/53bfac94fe3cc18d/EaP7LCFbzTFIkceVLyNldHsBex7nfjWQB3C223O7mq2KVA?e=ThfT5R&nav=eyJzSWQiOjI1N30"
+                 target="_blank" class="project-link">View presentation</a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- SQL & Databases -->
+        <h3 style="font-size:15px;margin:22px 0 6px;color:#bbf7d0;">
+          SQL and database projects
+        </h3>
+        <div class="projects-grid">
+
+          <!-- SQL Basics -->
+          <article class="project-card">
+            <div class="project-type">SQL</div>
+            <h3 class="project-name">SQL basics project (Jupyter)</h3>
+            <p class="project-desc">
+              Introductory SQL analysis using Jupyter Notebook. Covers joins, filtering, aggregation and
+              common analysis patterns on relational data to answer practical questions.
+            </p>
+            <div class="project-meta">
+              <div class="project-tags">
+                <span class="project-tag">SQL</span>
+                <span class="project-tag">Jupyter</span>
+              </div>
+              <a href="https://github.com/pavanith01/-SQL-basic-project/blob/main/notebook.ipynb"
+                 target="_blank" class="project-link">View notebook</a>
+            </div>
+          </article>
+
+          <!-- Football SQL Project -->
+          <article class="project-card">
+            <div class="project-type">SQL</div>
+            <h3 class="project-name">Football data SQL project</h3>
+            <p class="project-desc">
+              Designed and queried a football database to analyse matches and player statistics.
+              Demonstrates relational design, query writing and an applied sports analytics use case.
+            </p>
+            <div class="project-meta">
+              <div class="project-tags">
+                <span class="project-tag">SQL</span>
+                <span class="project-tag">Database design</span>
+              </div>
+              <a href="https://gitlab.com/pavanith011/sql-football-project"
+                 target="_blank" class="project-link">View project</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills">
+        <div class="section-header">
+          <h2 class="section-title">Skills and tools</h2>
+          <p class="section-subtitle">Core technologies and methods I work with.</p>
+        </div>
+        <div class="skills-list">
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">Microsoft Excel</span>
+          <span class="skill-pill">Power BI</span>
+          <span class="skill-pill">Tableau</span>
+          <span class="skill-pill">Python (Jupyter, Spyder)</span>
+          <span class="skill-pill">Web scraping</span>
+          <span class="skill-pill">Machine learning</span>
+          <span class="skill-pill">Data cleaning</span>
+          <span class="skill-pill">ELT processes</span>
+          <span class="skill-pill">R</span>
+          <span class="skill-pill">SPSS</span>
+          <span class="skill-pill">Dashboard redesign</span>
+          <span class="skill-pill">Stakeholder reporting</span>
+          <span class="skill-pill">Bloomberg certified</span>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="section-header">
+          <h2 class="section-title">Contact</h2>
+          <p class="section-subtitle">If you have data and need support, I would be pleased to discuss it.</p>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <h3>Discuss your data and reporting needs</h3>
+            <p class="contact-text">
+              Whether you require a one-off dashboard, help tidying and structuring a complex dataset,
+              a focused machine learning model or a wider reporting refresh, I can support you from
+              raw data through to clear, usable insight.
+            </p>
+            <a href="mailto:pavpush2001@gmail.com" class="btn-primary">Email me</a>
+          </div>
+          <div class="contact-details">
+            <div><span>Email</span> · pavpush2001@gmail.com</div>
+            <div>
+              <span>LinkedIn</span> ·
+              <a href="https://www.linkedin.com/in/pavanith-p-1770a11b2/" target="_blank" rel="noreferrer">
+                Pavanith P LinkedIn
+              </a>
+            </div>
+            <div><span>Location</span> · United Kingdom (open to remote work)</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Pavanith Analytics Portfolio
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
